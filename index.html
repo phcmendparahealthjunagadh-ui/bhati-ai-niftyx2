@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bhati AI NiftyX</title>
+    <style>
+      body { background:#111; color:#fff; font-family:Arial; text-align:center; padding:20px; }
+      .card { background:#222; padding:20px; margin:10px auto; border-radius:12px; max-width:400px; }
+      button { background:#0d6efd; color:#fff; border:none; padding:10px 20px; border-radius:8px; margin-top:10px; }
+    </style>
+  </head>
+  <body>
+    <h1>Bhati AI NiftyX</h1>
+    <div class="card">
+      <p id="balance">Balance: ₹100000</p>
+      <p id="signal">AI Signal: -</p>
+      <p id="conf">Confidence: -</p>
+      <button onclick="getSignal()">Get Signal</button>
+      <button onclick="placeOrder()">Place Order</button>
+    </div>
+    <div class="card">
+      <h3>Trade Logs</h3>
+      <ul id="logs"></ul>
+    </div>
+    <p style="font-size:12px; color:#aaa;">Demo only. Random signals. Trading involves risk.</p>
+
+    <script>
+      let balance = 100000;
+      let signal = "-";
+      function getSignal() {
+        const options = ["BUY", "SELL", "HOLD"];
+        signal = options[Math.floor(Math.random()*options.length)];
+        const conf = Math.floor(Math.random()*41)+60;
+        document.getElementById("signal").innerText = "AI Signal: " + signal;
+        document.getElementById("conf").innerText = "Confidence: " + conf + "%";
+      }
+      function placeOrder() {
+        if(signal=="-" || signal=="HOLD") return;
+        const price = 20000 + Math.floor(Math.random()*500);
+        const pnl = Math.floor(Math.random()*200 - 100);
+        balance += pnl;
+        document.getElementById("balance").innerText = "Balance: ₹" + balance;
+        const log = document.createElement("li");
+        log.innerText = new Date().toLocaleTimeString() + " → " + signal + " @" + price + " | P&L: " + pnl;
+        document.getElementById("logs").appendChild(log);
+      }
+    </script>
+  </body>
+</html>
